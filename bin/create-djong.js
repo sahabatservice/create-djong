@@ -762,6 +762,12 @@ export function scaffoldProject(lang, targetDir, opts = {}) {
   if (typeof targetDir !== 'string' || !targetDir.trim()) {
     throw new Error('Target directory argument is required.');
   }
+  if (targetDir.includes('\0')) {
+    throw new Error('Target directory cannot contain null bytes.');
+  }
+  if (/(?:^|[\\/])\.\.(?:[\\/]|$)/.test(targetDir)) {
+    throw new Error('Path traversal ("..") is not allowed in target directory.');
+  }
 
   const includeDocker = opts.docker !== false;
   const resolvedDir = path.resolve(targetDir);
@@ -772,7 +778,11 @@ export function scaffoldProject(lang, targetDir, opts = {}) {
 
   const writtenFiles = [];
   for (const [relPath, content] of Object.entries(templates)) {
-    const fullPath = path.join(resolvedDir, relPath);
+    const fullPath = path.resolve(resolvedDir, relPath);
+    const relCheck = path.relative(resolvedDir, fullPath);
+    if (relCheck.startsWith('..') || path.isAbsolute(relCheck)) {
+      throw new Error(`Unsafe template file path: ${relPath}`);
+    }
     fs.mkdirSync(path.dirname(fullPath), { recursive: true });
     fs.writeFileSync(fullPath, content, 'utf8');
     writtenFiles.push(relPath);
