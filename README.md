@@ -1,8 +1,10 @@
 # create-djong
 
+[![npm](https://img.shields.io/npm/v/create-djong?style=flat-square&color=CB3837)](https://www.npmjs.com/package/create-djong)
+
 Zero-dependency universal project scaffolder CLI for all 7 Djong Ecosystem languages.
 
-Requires Node.js >= 22.
+Requires Node.js >= 22. Available on [npm](https://www.npmjs.com/package/create-djong) — no repository cloning required.
 
 ## Supported Languages
 
@@ -18,11 +20,19 @@ Requires Node.js >= 22.
 
 ## Usage
 
+Run directly via `npx` from npm (no `git clone` required):
+
 ```bash
-npx create-djong <lang> <dir>
+npx create-djong js my-app
 ```
 
-Or run directly with Node.js:
+General syntax:
+
+```bash
+npx create-djong <lang> <dir> [options]
+```
+
+Or run locally from source with Node.js:
 
 ```bash
 node bin/create-djong.js <lang> <dir> [options]
@@ -38,10 +48,10 @@ node bin/create-djong.js <lang> <dir> [options]
 ### Examples
 
 ```bash
-create-djong js my-js-app
-create-djong py my-py-app
-create-djong go my-go-service --no-docker
-create-djong --list
+npx create-djong js my-js-app
+npx create-djong py my-py-app
+npx create-djong go my-go-service --no-docker
+npx create-djong --list
 ```
 
 ## Programmatic API
