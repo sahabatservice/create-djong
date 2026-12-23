@@ -4,7 +4,7 @@
   "description": "Zero-dependency universal project scaffolder CLI for all 7 Djong Ecosystem languages",
   "type": "module",
   "bin": {
-    "create-djong": "./bin/create-djong.js"
+    "create-djong": "bin/create-djong.js"
   },
   "exports": {
     ".": "./bin/create-djong.js"
@@ -22,6 +22,14 @@
     "zero-dependency",
     "templates"
   ],
+  "homepage": "https://github.com/sahabatservice/create-djong",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahabatservice/create-djong.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sahabatservice/create-djong/issues"
+  },
   "license": "MIT",
   "dependencies": {}
 }
