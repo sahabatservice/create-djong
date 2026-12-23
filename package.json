@@ -1,0 +1,27 @@
+{
+  "name": "create-djong",
+  "version": "0.1.0",
+  "description": "Zero-dependency universal project scaffolder CLI for all 7 Djong Ecosystem languages",
+  "type": "module",
+  "bin": {
+    "create-djong": "./bin/create-djong.js"
+  },
+  "exports": {
+    ".": "./bin/create-djong.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "djong",
+    "scaffolder",
+    "cli",
+    "zero-dependency",
+    "templates"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}
