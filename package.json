@@ -1,6 +1,6 @@
 {
   "name": "create-djong",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency universal project scaffolder CLI for all 7 Djong Ecosystem languages",
   "type": "module",
   "bin": {
